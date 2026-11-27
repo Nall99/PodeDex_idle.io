@@ -5,10 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#e8e0c8;--panel:#fffbea;--ink:#2b2140;--mute:#6b5f85;--line:#2b2140;--acc:#e63946;--acc2:#2a9d8f;--hi:#ffd166;--bar:#d9d0b0;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171126;--panel:#241a3d;--ink:#f3ecff;--mute:#a99bd0;--line:#0b0716;--acc:#ff5d6c;--acc2:#4fd1c1;--hi:#ffd166;--bar:#3a2d5c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#171126;--panel:#241a3d;--ink:#f3ecff;--mute:#a99bd0;--line:#0b0716;--acc:#ff5d6c;--acc2:#4fd1c1;--hi:#ffd166;--bar:#3a2d5c;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e8e0c8;--panel:#fffbea;--ink:#2b2140;--mute:#6b5f85;--line:#2b2140;--acc:#e63946;--acc2:#2a9d8f;--hi:#ffd166;--bar:#d9d0b0;--screen:#cfe3c2;color-scheme:light}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:22px/1.15 'VT323',monospace,ui-monospace;
 background-image:linear-gradient(var(--bar) 2px,transparent 2px),linear-gradient(90deg,var(--bar) 2px,transparent 2px);background-size:32px 32px}
@@ -16,7 +13,7 @@ h1,h2,h3,.px{font-family:'Press Start 2P',monospace;font-weight:400;letter-spaci
 .wrap{max-width:1280px;margin:0 auto;padding:14px}
 .box{background:var(--panel);border:4px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:12px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-h1{font-size:clamp(14px,3vw,22px);margin:0;line-height:1.4}h1 span{color:var(--acc)}
+h1{font-size:clamp(14px,3vw,22px);margin:0;line-height:1.4}h1 span{color:var(--acc);text-shadow:0 0 10px var(--acc)}
 .stats{display:flex;gap:10px;flex-wrap:wrap}.stat{padding:6px 10px;border:4px solid var(--line);background:var(--hi);color:#2b2140;box-shadow:4px 4px 0 var(--line)}
 .stat b{font:10px 'Press Start 2P';display:block;margin-bottom:4px}
 button,select,input{font:inherit;color:var(--ink);background:var(--panel);border:4px solid var(--line);padding:6px 10px;border-radius:0}
@@ -47,9 +44,18 @@ th,td{border:3px solid var(--line);padding:3px 6px;text-align:left}th{background
 td.num{text-align:right}tr.best td{background:var(--hi);color:#2b2140}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px}.kv dt{color:var(--mute)}.kv dd{margin:0}
 .more{width:100%;margin-top:6px}.empty{padding:20px;text-align:center;color:var(--mute)}
+
+.top{background:var(--acc);border:4px solid var(--line);box-shadow:6px 6px 0 var(--line);border-radius:18px 18px 4px 4px;padding:12px 16px;justify-content:flex-start;gap:16px;margin-bottom:34px}
+.lens{width:64px;height:64px;flex:none;border-radius:50%;border:5px solid #fffbea;box-shadow:0 0 0 4px var(--line),inset -6px -6px 0 rgba(0,0,0,.18);background:radial-gradient(circle at 35% 30%,#d6f3ff 0 14%,#5bc8ff 15% 60%,#1e88e5 61%)}
+.lights{display:flex;gap:8px;align-self:flex-start}.lights i{width:14px;height:14px;border-radius:50%;border:3px solid var(--line)}
+.top h1{color:#fffbea;flex:1;min-width:160px}.top h1 span{color:var(--hi);text-shadow:none}.top .stats{margin-left:auto}
+.grid{gap:38px}.box{background:var(--acc)}
+.box:not(#det) .lbl{color:#fff4e0}
+.list{background:var(--screen);border:4px solid var(--line);border-radius:8px;box-shadow:inset 0 0 0 3px #eaf4e2;padding:10px}
+#det{background:var(--screen);border-radius:8px;margin:14px;outline:10px solid var(--acc);box-shadow:0 0 0 14px var(--line),8px 8px 0 14px var(--line)}
+@media(max-width:860px){.grid{gap:42px}.top .stats{margin-left:0}}
 </style></head><body><div class="wrap">
-<header><h1>★ <span>POKÉIDLE</span> POKÉDEX ★</h1><div class="stats" id="stats"></div>
-<button id="theme" title="Alternar tema">◐ TEMA</button></header>
+<header class="top"><div class="lens"></div><div class="lights"><i style="background:#ff5252"></i><i style="background:#ffd166"></i><i style="background:#4caf50"></i></div><h1>POKÉIDLE <span>POKÉDEX</span></h1><div class="stats" id="stats"></div></header>
 <div class="grid">
 <section class="box"><div class="ctrl">
 <input type="search" id="q" placeholder="Buscar pokémon ou golpe…" list="names" autocomplete="off"><datalist id="names"></datalist>
@@ -117,6 +123,6 @@ $('q').oninput=e=>{q=e.target.value;re()};$('sort').onchange=e=>{sortK=e.target.
 $('dir').onclick=()=>{desc=!desc;$('dir').textContent=desc?'↓ MAIOR':'↑ MENOR';re()};
 $('cap').onchange=e=>{capF=e.target.value;re()};$('rng').onchange=e=>{rngF=e.target.value;re()};
 $('more').onclick=()=>{lim+=48;renderList()};
-$('theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+
 renderDet();renderList();
 </script></body></html>
